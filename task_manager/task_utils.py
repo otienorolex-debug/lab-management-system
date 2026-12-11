@@ -11,12 +11,9 @@ tasks = []
 
 
 def add_task(title, description, due_date):
-    if not validate_task_title(title):
-        raise ValueError("title must be a non-empty string")
-    if not validate_task_description(description):
-        raise ValueError("description must be a non-empty string")
-    if not validate_due_date(due_date):
-        raise ValueError("due_date must be a datetime or use YYYY-MM-DD format")
+    validate_task_title(title)
+    validate_task_description(description)
+    validate_due_date(due_date)
 
     if isinstance(due_date, str):
         due_date = datetime.strptime(due_date, "%Y-%m-%d")
